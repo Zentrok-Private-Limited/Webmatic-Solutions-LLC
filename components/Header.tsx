@@ -129,9 +129,9 @@ function Header() {
 
         {/* CTA Button */}
         <div className="hidden md:flex items-center">
-          <button className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-lg flex items-center gap-2 transition text-sm">
+          <a href="/contact" className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-lg flex items-center gap-2 transition text-sm">
             Get Support <FaArrowRight size={12} />
-          </button>
+          </a>
         </div>
 
         {/* Mobile Menu Button */}
