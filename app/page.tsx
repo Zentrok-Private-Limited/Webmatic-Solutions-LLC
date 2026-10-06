@@ -1,13 +1,8 @@
-// app/page.tsx
 "use client";
 
 import React, { useState } from "react";
 import {
-  FaChevronDown,
   FaPhone,
-  FaRegEnvelope,
-  FaMapPin,
-  FaRegMessage,
   FaShieldHalved,
   FaLaptop,
   FaCode,
@@ -18,13 +13,13 @@ import {
   FaChevronRight,
   FaPlus,
   FaMinus,
-  FaFacebookF,
-  FaTwitter,
-  FaInstagram,
-  FaLinkedinIn,
-  FaYoutube,
+  FaArrowRight,
+  FaRegMessage,
+  FaNetworkWired,
+  FaCloud,
+  FaBolt,
+  FaHeadset
 } from "react-icons/fa6";
-import { FiSend } from "react-icons/fi";
 
 export default function LandingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -35,172 +30,275 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 font-sans antialiased">
-      {/* ================= HERO SECTION 1 ================= */}
-      <section className="relative bg-gradient-to-b from-emerald-50/40 via-white to-transparent px-6 py-16 md:py-16 max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-        <div className="space-y-6">
-          <p className="text-xl md:text-2xl lg:text-3xl font-black text-slate-900 leading-tight">
-            A one-stop solution for <br />
-          </p>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl bg-clip-text font-black text-transparent bg-gradient-to-r from-emerald-600 to-teal-600">
-            IT Services, Support, and Consulting
-          </h2>
-          <p className="text-slate-600 text-base md:text-lg leading-relaxed max-w-xl">
-            Committed to excellence, we offer expert technical and operational
-            support, delivering tailored, best-in-class solutions. Our dedicated
-            team ensures seamless service, proactive troubleshooting, and
-            round-the-clock assistance—keeping your business secure, efficient,
-            and always connected.
-          </p>
+      {/* ================= HERO SECTION (Updated to match reference layout) ================= */}
+      <section className="relative isolate overflow-hidden bg-white">
 
-          <div className="flex items-center gap-4 pt-2">
-            <div className="flex -space-x-2">
-              {[1, 2, 3, 4].map((i) => (
-                <div
-                  key={i}
-                  className="w-9 h-9 rounded-full bg-slate-300 border-2 border-white flex items-center justify-center text-[10px] font-bold text-slate-600"
-                >
-                  U{i}
-                </div>
-              ))}
-            </div>
-            <p className="text-xs font-semibold text-amber-600">
-              Trusted by 1M+ people around the globe
-            </p>
-          </div>
+  {/* ================= FULL BACKGROUND IMAGE ================= */}
+  <div className="absolute inset-0 -z-20">
+    <img
+      src="/hero.png"
+      alt=""
+      className="h-full w-full object-cover"
+    />
+  </div>
 
-          <div className="flex flex-wrap gap-4 pt-4">
-            <button className="bg-gradient-to-r from-emerald-600 to-teal-700 text-white font-medium px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5">
-              Let&apos;s Talk
-            </button>
-            <button className="border border-slate-300 text-slate-700 font-medium px-6 py-3 rounded-lg hover:bg-slate-50 transition">
-              Contact Us
-            </button>
-          </div>
+  {/* Slight overall soft overlay */}
+  <div className="absolute inset-0 -z-10 bg-white/10" />
+
+  {/* ================= HERO CONTENT ================= */}
+  <div className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-20 lg:px-10 lg:py-24">
+
+    <div className="max-w-2xl">
+
+      {/* Eyebrow */}
+      <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-emerald-600">
+        FAST. SECURE. RELIABLE.
+      </p>
+
+      {/* Heading */}
+      <h1
+        className="
+          max-w-[650px]
+          text-4xl
+          font-black
+          leading-[1.08]
+          tracking-tight
+          text-slate-900
+          sm:text-5xl
+          md:text-[52px]
+          lg:text-[56px]
+        "
+      >
+        Professional IT Support
+        <br />
+        and Consulting Services
+      </h1>
+
+      {/* Description */}
+      <p
+        className="
+          mt-5
+          max-w-xl
+          text-base
+          leading-relaxed
+          text-slate-600
+          md:text-lg
+        "
+      >
+        We help individuals and businesses stay connected, secure and
+        productive. From resolving technical issues to strategic IT
+        consulting, we&apos;ve got you covered.
+      </p>
+
+      {/* Buttons */}
+      <div className="mt-7 flex flex-wrap items-center gap-3">
+
+        <button
+          className="
+            inline-flex
+            items-center
+            gap-2
+            rounded-lg
+            bg-emerald-600
+            px-7
+            py-3.5
+            text-sm
+            font-semibold
+            text-white
+            shadow-md
+            transition
+            hover:bg-emerald-700
+          "
+        >
+          Get Help Now
+          <FaArrowRight size={14} />
+        </button>
+
+        <button
+          className="
+            rounded-lg
+            border
+            border-slate-300
+            bg-white/90
+            px-7
+            py-3.5
+            text-sm
+            font-semibold
+            text-slate-700
+            shadow-sm
+            backdrop-blur-sm
+            transition
+            hover:bg-white
+          "
+        >
+          Explore Services
+        </button>
+
+      </div>
+
+      {/* ================= FEATURES ================= */}
+      <div
+        className="
+          mt-8
+          grid
+          max-w-xl
+          grid-cols-3
+          gap-4
+          border-t
+          border-slate-200/80
+          pt-7
+        "
+      >
+
+        {/* Quick Response */}
+        <div className="flex items-center gap-2.5">
+          <span className="shrink-0 text-emerald-600">
+            <FaBolt size={20} />
+          </span>
+
+          <span className="text-xs font-bold leading-tight text-slate-700 md:text-sm">
+            Quick
+            <br />
+            Response
+          </span>
         </div>
 
-        <div className="relative justify-self-center lg:justify-self-end">
-          {/* The decorative background shadow */}
-          <div className="absolute inset-0 bg-emerald-600/10 rounded-2xl transform translate-x-3 translate-y-3 -z-10"></div>
+        {/* Secure */}
+        <div className="flex items-center gap-2.5">
+          <span className="shrink-0 text-emerald-600">
+            <FaShieldHalved size={20} />
+          </span>
 
-          {/* Right Column: Image */}
-          <div className="relative w-full max-w-lg mx-auto md:mx-0">
-            {/* Decorative Background */}
-            <div className="absolute inset-0 bg-emerald-600/10 rounded-2xl rotate-3 scale-[1.02] -z-10"></div>
-
-            {/* Image Container with Aspect Ratio */}
-            <div className="relative w-full aspect-[4/3] rounded-2xl border-4 border-white shadow-2xl overflow-hidden">
-              <img
-                src="/hero.jpg"
-                alt="Webmatic Solutions Team"
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </div>
+          <span className="text-xs font-bold leading-tight text-slate-700 md:text-sm">
+            Secure &
+            <br />
+            Trusted
+          </span>
         </div>
-      </section>
+
+        {/* 24/7 */}
+        <div className="flex items-center gap-2.5">
+          <span className="shrink-0 text-emerald-600">
+            <FaHeadset size={20} />
+          </span>
+
+          <span className="text-xs font-bold leading-tight text-slate-700 md:text-sm">
+            24/7
+            <br />
+            Support
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
 
       {/* ================= HERO SECTION 2 (Stats Banner) ================= */}
-      <section className="bg-gradient-to-r from-teal-900 to-emerald-950 text-white py-16 px-6">
+      <section className="bg-slate-900 text-white py-20 px-6 border-t border-slate-800">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
-            <span className="text-xs uppercase font-bold tracking-widest text-emerald-300">
+            <span className="text-xs uppercase font-bold tracking-widest text-emerald-400">
               Technology on Demand
             </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold leading-tight">
-              Innovative Tech Solutions, IT Services, and Consulting - 24/7 IT
-              Support for Seamless Operations.
+            <h2 className="text-3xl md:text-4xl font-black leading-tight text-white">
+              Innovative Tech Solutions, IT Services, and Consulting - 24/7 IT Support for Seamless Operations.
             </h2>
-            <p className="text-emerald-100 text-sm md:text-base leading-relaxed opacity-90">
-              We provide 24/7 support with experts in network configuration,
-              cybersecurity, troubleshooting, and other areas. Our solutions are
-              expertly designed to minimize downtime and maximize efficiency.
+            <p className="text-slate-300 text-sm md:text-base leading-relaxed max-w-xl">
+              We provide 24/7 support with experts in network configuration, cybersecurity, troubleshooting, and other areas. Our solutions are expertly designed to minimize downtime and maximize efficiency.
             </p>
 
             <div className="flex flex-wrap gap-4 pt-4">
-              <div className="bg-white text-slate-900 rounded-xl p-6 shadow-md min-w-[140px] text-center flex-1">
-                <span className="block text-3xl font-black text-emerald-600">
-                  1M+
-                </span>
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <div className="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-md min-w-[140px] text-center flex-1">
+                <span className="block text-3xl font-black text-white">1M+</span>
+                <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">
                   Queries Resolved
                 </span>
               </div>
-              <div className="bg-white text-slate-900 rounded-xl p-6 shadow-md min-w-[140px] text-center flex-1">
-                <span className="block text-3xl font-black text-teal-600">
-                  50K+
-                </span>
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <div className="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-md min-w-[140px] text-center flex-1">
+                <span className="block text-3xl font-black text-white">50K+</span>
+                <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">
                   Happy Clients
                 </span>
               </div>
             </div>
 
-            <button className="inline-flex items-center gap-2 border-2 border-white/30 hover:border-white text-white font-medium px-6 py-3 rounded-lg transition mt-4">
+            <button className="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-8 py-3.5 rounded-lg transition inline-flex items-center gap-2 mt-4 shadow-[0_0_15px_rgba(5,150,105,0.3)]">
               <FaPhone size={12} /> Call Us
             </button>
           </div>
 
-          <div className="bg-white/10 p-4 rounded-2xl backdrop-blur-sm border border-white/10">
-            <div className="w-full h-64 md:h-96 bg-slate-800/50 rounded-xl flex items-center justify-center text-slate-400">
-              <img src="/group.jpg" alt="" className="rounded-xl" />
+          <div className="relative justify-self-center lg:justify-self-end mt-10 md:mt-0 w-full">
+            <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-slate-700 bg-slate-800">
+              <img src="/group.jpg" alt="" className="w-full h-full object-cover" />
             </div>
           </div>
         </div>
       </section>
 
       {/* ================= SECTION 3: EXPERTISE ================= */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
-        <h2 className="text-3xl md:text-4xl font-black text-center text-slate-900 mb-14">
-          Explore Our Expertise & Featured Solutions
-        </h2>
+      <section className="bg-white max-w-7xl mx-auto px-6 py-20 border-t border-slate-100">
+        <div className="text-center space-y-4 mb-14">
+          <span className="text-sm font-bold text-emerald-600 uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full inline-block">
+            Our Services
+          </span>
+          <h2 className="text-3xl md:text-4xl font-black text-slate-900">
+            What We Can Help You With
+          </h2>
+          <p className="text-slate-600 max-w-2xl mx-auto text-sm md:text-base">
+            We offer a wide range of IT support and consulting services to keep your systems running smoothly and securely.
+          </p>
+        </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[
             {
-              title: "Expert Tech Support",
-              icon: <FaGears />,
-              desc: "Experience unparalleled reliability with our expert tech support, ensuring your systems run smoothly.",
+              title: "Remote & On-Site Support",
+              icon: <FaLaptop size={28} />,
+              desc: "Get quick help for hardware, software and network issues.",
             },
             {
-              title: "IT Support for Businesses",
-              icon: <FaLaptop />,
-              desc: "Reliable IT support solutions that keep your business running smoothly, minimize downtime, and boost efficiency.",
+              title: "Security & Malware Removal",
+              icon: <FaShieldHalved size={28} />,
+              desc: "Protect your devices and data from threats and intrusions.",
             },
             {
-              title: "IT Consultancy & Advisory",
-              icon: <FaUsers />,
-              desc: "Expert consultancy and advisory services to guide businesses in making informed, strategic technology choices.",
+              title: "Network Configuration",
+              icon: <FaNetworkWired size={28} />,
+              desc: "Wi-Fi, routers, VPNs and network troubleshooting.",
             },
             {
-              title: "Cybersecurity Services",
-              icon: <FaShieldHalved />,
-              desc: "Protect your business with advanced cybersecurity solutions, threat detection, and defense against attacks.",
+              title: "System Setup & Optimization",
+              icon: <FaGears size={28} />,
+              desc: "Install, configure and optimize your systems for better performance.",
             },
             {
-              title: "Digital Marketing",
-              icon: <FaChartLine />,
-              desc: "Elevate your brand's online presence with tailored digital marketing strategies that drive high conversions.",
+              title: "Data Backup & Recovery",
+              icon: <FaCloud size={28} />,
+              desc: "Keep your important files safe and recover lost data.",
             },
             {
-              title: "Website Design & Development",
-              icon: <FaCode />,
-              desc: "Building aesthetically beautiful and highly useful websites that increase interaction and produce outcomes.",
+              title: "IT Consulting",
+              icon: <FaChartLine size={28} />,
+              desc: "Strategic technology solutions for your business growth.",
             },
           ].map((item, idx) => (
             <div
               key={idx}
-              className="bg-white border border-slate-100 rounded-xl p-6 shadow-sm hover:shadow-md transition flex gap-4 items-start group"
+              className="bg-white border border-slate-200 rounded-2xl p-8 hover:shadow-xl transition-all duration-300 group flex flex-col items-start relative overflow-hidden"
             >
-              <div className="p-3 bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white rounded-lg transition duration-300 shrink-0">
+              <div className="text-emerald-600 bg-emerald-50 p-4 rounded-xl mb-6 group-hover:scale-110 transition-transform origin-left">
                 {item.icon}
               </div>
-              <div>
-                <h3 className="font-bold text-slate-900 mb-2 group-hover:text-emerald-600 transition">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  {item.desc}
-                </p>
+              <h3 className="font-bold text-lg text-slate-900 mb-3 group-hover:text-emerald-600 transition">
+                {item.title}
+              </h3>
+              <p className="text-sm text-slate-500 leading-relaxed mb-6">
+                {item.desc}
+              </p>
+              <div className="mt-auto self-end text-emerald-600 opacity-0 group-hover:opacity-100 transform translate-x-4 group-hover:translate-x-0 transition-all duration-300">
+                <FaArrowRight size={20} />
               </div>
             </div>
           ))}
@@ -210,7 +308,7 @@ export default function LandingPage() {
       {/* ================= SECTION 4: HOW WE SERVE ================= */}
       <section className="bg-slate-50 border-y border-slate-100 py-20 px-6">
         <div className="max-w-7xl mx-auto text-center space-y-4 mb-14">
-          <span className="text-sm font-bold text-emerald-600 uppercase tracking-widest">
+          <span className="text-sm font-bold text-emerald-600 uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full inline-block">
             How We Serve
           </span>
           <h2 className="text-3xl md:text-4xl font-black text-slate-900">
@@ -243,8 +341,8 @@ export default function LandingPage() {
               key={idx}
               className="bg-white border border-slate-100 rounded-2xl p-6 text-center shadow-sm space-y-4 hover:-translate-y-1 transition duration-300"
             >
-              <div className="w-full h-40 bg-slate-100 rounded-xl flex items-center justify-center text-slate-400">
-                <img src={s.img} alt="" />
+              <div className="w-full h-40 bg-slate-100 rounded-xl flex items-center justify-center overflow-hidden">
+                <img src={s.img} alt="" className="w-full h-full object-cover" />
               </div>
               <div className="inline-block px-3 py-1 bg-emerald-50 text-emerald-600 font-bold text-xs rounded-full">
                 Step {s.step}
@@ -259,34 +357,37 @@ export default function LandingPage() {
       </section>
 
       {/* ================= SECTION 5: IMMEDIATE ASSISTANCE CTA ================= */}
-      <section className="max-w-5xl mx-auto px-6 py-16">
-        <div className="bg-gradient-to-r from-teal-900 to-emerald-950 border border-emerald-100 rounded-3xl p-8 md:p-12 grid md:grid-cols-2 gap-8 items-center relative overflow-hidden">
-          <div className="space-y-4 z-10">
-            <h2 className="text-2xl md:text-3xl font-black text-emerald-50">
+      <section className="max-w-7xl mx-auto px-6 py-20">
+        <div className="bg-slate-900 rounded-3xl p-10 md:p-14 grid md:grid-cols-2 gap-12 items-center relative overflow-hidden shadow-2xl border border-slate-800">
+          <div className="space-y-6 z-10">
+            <span className="text-xs uppercase font-bold tracking-widest text-emerald-400">
+              Technology, Support, Growth.
+            </span>
+            <h2 className="text-3xl md:text-4xl font-black text-white leading-tight">
               Need Immediate Assistance?
             </h2>
-            <p className="text-sm text-slate-50 leading-relaxed">
-              Use our live chat feature to get instantaneous IT assistance from
-              a top support specialist. We&apos;ll keep you on track with
-              everything from helpdesk to IT services and consulting.
+            <p className="text-slate-300 text-sm md:text-base leading-relaxed">
+              Use our live chat feature to get instantaneous IT assistance from a top support specialist. We&apos;ll keep you on track with everything from helpdesk to IT services and consulting.
             </p>
-            <button className="bg-gradient-to-r from-emerald-600 to-teal-700 text-white font-medium px-6 py-3 rounded-lg shadow-md inline-flex items-center gap-2">
-              <FaRegMessage size={14} /> Let&apos;s Talk
-            </button>
-          </div>
-          <div className="relative justify-self-center z-10">
-            <div className="w-100 h-70 bg-white/80 rounded-xl shadow-lg border border-slate-200/50 flex items-center justify-center text-slate-400">
-              <img src="/customer_support.jpg" alt="" />
+            <div className="flex flex-wrap gap-4 pt-2">
+              <button className="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-8 py-3.5 rounded-lg shadow-[0_0_15px_rgba(5,150,105,0.3)] transition inline-flex items-center gap-2">
+                <FaRegMessage size={14} /> Let&apos;s Talk
+              </button>
+              <button className="border border-slate-600 text-slate-300 hover:text-white hover:border-slate-400 font-semibold px-8 py-3.5 rounded-lg transition">
+                Learn More
+              </button>
             </div>
           </div>
-          <div className="absolute right-[-20px] bottom-[-20px] text-emerald-100 opacity-20 transform scale-[3] pointer-events-none">
-            <FaPhone size={120} />
+          <div className="relative justify-self-center lg:justify-self-end z-10 w-full">
+            <div className="relative w-full aspect-[4/3] bg-white rounded-2xl shadow-xl overflow-hidden">
+              <img src="/customer_support.jpg" alt="" className="w-full h-full object-cover" />
+            </div>
           </div>
         </div>
       </section>
 
       {/* ================= SECTION 6: TESTIMONIALS ================= */}
-      <section className="bg-slate-50 py-20 px-6">
+      <section className="bg-slate-50 py-20 px-6 border-t border-slate-100">
         <div className="max-w-7xl mx-auto text-center space-y-3 mb-12">
           <h2 className="text-3xl md:text-4xl font-black text-slate-900">
             Our Beaming Faces
@@ -297,7 +398,7 @@ export default function LandingPage() {
         </div>
 
         <div className="max-w-6xl mx-auto flex items-center gap-4">
-          <button className="p-2 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 shrink-0 shadow-sm">
+          <button className="p-2 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 shrink-0 shadow-sm hidden md:block">
             <FaChevronLeft size={16} />
           </button>
 
@@ -323,13 +424,13 @@ export default function LandingPage() {
                 key={idx}
                 className="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-4"
               >
-                <p className="text-xs italic text-slate-600 leading-relaxed">
+                <p className="text-sm italic text-slate-600 leading-relaxed">
                   &ldquo;{t.text}&rdquo;
                 </p>
                 <div>
                   <h4 className="font-bold text-slate-900 text-sm">{t.name}</h4>
                   <div className="flex items-center justify-between mt-1">
-                    <span className="text-[11px] text-slate-400 font-medium">
+                    <span className="text-[11px] text-slate-400 font-medium uppercase tracking-wider">
                       {t.location}
                     </span>
                     <span className="text-amber-500 text-xs font-bold">
@@ -341,7 +442,7 @@ export default function LandingPage() {
             ))}
           </div>
 
-          <button className="p-2 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 shrink-0 shadow-sm">
+          <button className="p-2 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 shrink-0 shadow-sm hidden md:block">
             <FaChevronRight size={16} />
           </button>
         </div>
@@ -350,13 +451,13 @@ export default function LandingPage() {
       {/* ================= SECTION 7: FAQS ================= */}
       <section className="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-5 gap-12 items-start">
         <div className="md:col-span-2 space-y-4">
-          <span className="text-sm font-bold text-emerald-600 uppercase tracking-widest">
+          <span className="text-sm font-bold text-emerald-600 uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full inline-block">
             FAQs
           </span>
           <h2 className="text-3xl font-black text-slate-900 leading-tight">
             Answers to Your Most Common Questions About IT Services
           </h2>
-          <div className="text-slate-400/50 text-8xl font-black select-none pointer-events-none hidden md:block">
+          <div className="text-slate-400/20 text-8xl font-black select-none pointer-events-none hidden md:block">
             FAQS
           </div>
         </div>
@@ -383,11 +484,8 @@ export default function LandingPage() {
                 )}
               </button>
               {openFaq === idx && (
-                <p className="mt-3 text-xs text-slate-500 leading-relaxed transition-all">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut
-                  elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus
-                  leo. Our structural solutions match business criteria
-                  seamlessly.
+                <p className="mt-3 text-sm text-slate-500 leading-relaxed transition-all">
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo. Our structural solutions match business criteria seamlessly.
                 </p>
               )}
             </div>
