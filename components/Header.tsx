@@ -129,8 +129,8 @@ function Header() {
 
         {/* CTA Button */}
         <div className="hidden md:flex items-center">
-          <a href="/contact" className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-lg flex items-center gap-2 transition text-sm">
-            Get Support <FaArrowRight size={12} />
+          <a href="/#packages" className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-lg flex items-center gap-2 transition text-sm">
+            Get Quote <FaArrowRight size={12} />
           </a>
         </div>
 
@@ -215,10 +215,20 @@ function Header() {
 
           <a
             href="/contact"
-            className="block px-6 py-4 text-slate-700 font-medium"
+            className="block px-6 py-4 border-b border-slate-100 text-slate-700 font-medium"
           >
             Contact Us
           </a>
+
+          <div className="p-4">
+            <a
+              href="/#packages"
+              onClick={() => setIsOpen(false)}
+              className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3 rounded-lg flex items-center justify-center gap-2 transition text-sm"
+            >
+              Get Quote <FaArrowRight size={12} />
+            </a>
+          </div>
         </div>
       )}
     </div>

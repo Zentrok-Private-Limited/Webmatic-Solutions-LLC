@@ -18,14 +18,89 @@ import {
   FaNetworkWired,
   FaCloud,
   FaBolt,
-  FaHeadset
+  FaHeadset,
+  FaCheck,
+  FaRegClock,
+  FaRegEnvelope,
+  FaRegCopy,
+  FaXmark
 } from "react-icons/fa6";
+
+type PackageItem = {
+  title: string;
+  price: string;
+  bestFor: string;
+  whatYouGet: string;
+  deliveryTime: string;
+};
+
+const PACKAGES: PackageItem[] = [
+  {
+    title: "Website & Tech Health Check",
+    price: "$250.00 USD",
+    bestFor:
+      "Finding out why a website or business software is slow, broken, or outdated.",
+    whatYouGet:
+      "Complete check of your website, domain, hosting, and software setup, a simple list of fixes needed, and a 45-minute video call to walk through everything.",
+    deliveryTime: "Report sent within 3 business days.",
+  },
+  {
+    title: "Business Email & Domain Setup",
+    price: "$400.00 USD",
+    bestFor:
+      "New or growing businesses setting up professional emails and basic security.",
+    whatYouGet:
+      "Setup of Google Workspace or Microsoft 365 emails, domain connection, spam/security protection (SPF/DKIM), and basic staff account setup.",
+    deliveryTime: "Completed within 5 business days.",
+  },
+  {
+    title: "Software & CRM Setup",
+    price: "$600.00 USD",
+    bestFor:
+      "Organizing customer data and connecting everyday tools (like forms, email, and CRM).",
+    whatYouGet:
+      "Setup and configuration of 1 CRM or project management tool, connecting up to 2 apps so data syncs automatically, and a simple user guide for your team.",
+    deliveryTime: "Completed within 7 business days.",
+  },
+  {
+    title: "Website Upgrade & Data Cleanup",
+    price: "$900.00 USD",
+    bestFor:
+      "Moving a website or business files to a better server without losing data.",
+    whatYouGet:
+      "Full website and database transfer to new hosting, speed optimization, SSL certificate setup, automated daily backups, and 14 days of support after launch.",
+    deliveryTime: "Completed within 10 business days.",
+  },
+  {
+    title: "Complete Small Business IT Setup",
+    price: "$1,400.00 USD",
+    bestFor:
+      "Setting up all core tech systems for a small team from start to finish.",
+    whatYouGet:
+      "Website hosting setup, business email configuration, CRM/tool integration, file backup system, a 1-hour training call for your team, and 30 days of priority support.",
+    deliveryTime: "Completed within 14 business days.",
+  },
+];
 
 export default function LandingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [selectedPackage, setSelectedPackage] = useState<PackageItem | null>(
+    null
+  );
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("billing@webmaticsolutionsllc.com");
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Fallback if clipboard API is unavailable
+    }
   };
 
   return (
@@ -305,6 +380,85 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* ================= SECTION 3B: PACKAGES ================= */}
+      <section
+        id="packages"
+        className="scroll-mt-24 bg-white border-t border-slate-100 py-20 px-6"
+      >
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center space-y-4 mb-14">
+            <span className="text-sm font-bold text-emerald-600 uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full inline-block">
+              Transparent Pricing
+            </span>
+            <h2 className="text-3xl md:text-4xl font-black text-slate-900">
+              IT Consulting &amp; Business Support Packages
+            </h2>
+            <p className="text-slate-600 max-w-2xl mx-auto text-sm md:text-base">
+              Choose a fixed-price package tailored to your business needs and
+              get started right away.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {PACKAGES.map((pkg, idx) => (
+              <div
+                key={pkg.title}
+                className="bg-white border border-slate-200 rounded-2xl p-8 hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
+                      Package 0{idx + 1}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+                      <FaRegClock className="text-emerald-600" />
+                      {pkg.deliveryTime}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="font-bold text-xl text-slate-900">
+                      {pkg.title}
+                    </h3>
+                    <p className="text-2xl font-black text-emerald-600 mt-2">
+                      {pkg.price}
+                    </p>
+                  </div>
+
+                  <div className="space-y-3 pt-2 border-t border-slate-100 text-sm text-slate-600 leading-relaxed">
+                    <div>
+                      <span className="font-bold text-slate-800 block text-xs uppercase tracking-wider mb-1">
+                        Best for
+                      </span>
+                      <p>{pkg.bestFor}</p>
+                    </div>
+                    <div>
+                      <span className="font-bold text-slate-800 block text-xs uppercase tracking-wider mb-1">
+                        What you get
+                      </span>
+                      <p>{pkg.whatYouGet}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-6 mt-6 border-t border-slate-100">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCopiedEmail(false);
+                      setSelectedPackage(pkg);
+                    }}
+                    className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3 rounded-lg shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    Request Order <FaArrowRight size={13} />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ================= SECTION 4: HOW WE SERVE ================= */}
       <section className="bg-slate-50 border-y border-slate-100 py-20 px-6">
         <div className="max-w-7xl mx-auto text-center space-y-4 mb-14">
@@ -492,6 +646,91 @@ export default function LandingPage() {
           ))}
         </div>
       </section>
+
+      {/* ================= REQUEST ORDER MODAL ================= */}
+      {selectedPackage && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4"
+          onClick={() => setSelectedPackage(null)}
+        >
+          <div
+            className="bg-white rounded-2xl max-w-md w-full p-6 md:p-8 shadow-2xl border border-slate-100 relative space-y-5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedPackage(null)}
+              aria-label="Close modal"
+              className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 transition cursor-pointer"
+            >
+              <FaXmark size={18} />
+            </button>
+
+            <div className="space-y-2">
+              <span className="text-xs font-bold text-emerald-600 uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full inline-block">
+                Request Order
+              </span>
+              <h3 className="text-xl font-black text-slate-900">
+                {selectedPackage.title}
+              </h3>
+              <p className="text-lg font-bold text-emerald-600">
+                {selectedPackage.price}
+              </p>
+            </div>
+
+            <p className="text-sm text-slate-600 leading-relaxed">
+              To request this package, please send us an email at:
+            </p>
+
+            <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 flex items-center justify-between gap-3">
+              <a
+                href={`mailto:billing@webmaticsolutionsllc.com?subject=${encodeURIComponent(
+                  `Order Request: ${selectedPackage.title} (${selectedPackage.price})`
+                )}`}
+                className="flex items-center gap-2.5 text-sm md:text-base font-bold text-slate-900 hover:text-emerald-700 break-all"
+              >
+                <FaRegEnvelope className="text-emerald-600 shrink-0" size={18} />
+                billing@webmaticsolutionsllc.com
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="shrink-0 bg-white border border-slate-200 hover:border-emerald-300 text-slate-700 hover:text-emerald-700 text-xs font-semibold px-3 py-1.5 rounded-lg transition inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                {copiedEmail ? (
+                  <>
+                    <FaCheck className="text-emerald-600" size={12} />
+                    Copied
+                  </>
+                ) : (
+                  <>
+                    <FaRegCopy size={12} />
+                    Copy
+                  </>
+                )}
+              </button>
+            </div>
+
+            <div className="flex gap-3 pt-1">
+              <a
+                href={`mailto:billing@webmaticsolutionsllc.com?subject=${encodeURIComponent(
+                  `Order Request: ${selectedPackage.title} (${selectedPackage.price})`
+                )}`}
+                className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-3 rounded-lg transition text-center text-sm inline-flex items-center justify-center gap-2"
+              >
+                <FaRegEnvelope size={14} /> Send Email
+              </a>
+              <button
+                type="button"
+                onClick={() => setSelectedPackage(null)}
+                className="border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold px-5 py-3 rounded-lg transition text-sm cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
